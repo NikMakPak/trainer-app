@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitStat - Trainer App</title>
+    <title>FitStat - Personal Trainer App</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <style>
         * {
@@ -14,10 +15,23 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #0a0a0a;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000000;
             color: #ffffff;
             overflow-x: hidden;
+            letter-spacing: -0.02em;
+        }
+
+        :root {
+            --card-border-radius: 24px;
+            --card-padding: 20px;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-hover-bg: rgba(255, 255, 255, 0.1);
+            --card-border: 1px solid rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --accent-color: #007AFF;
+            --text-color: #fff;
+            --text-secondary: rgba(255, 255, 255, 0.6);
         }
 
         .app-container {
@@ -51,16 +65,52 @@
         }
 
         .greeting {
-            font-size: 24px;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0.7));
+            background-clip: text;
+            -webkit-background-clip: text;
+            letter-spacing: -0.03em;
+        }
+
+        .schedule-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
             font-weight: 600;
-            margin-bottom: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .client-name {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-top: 4px;
         }
 
         .stats-mini {
             display: flex;
-            gap: 20px;
+            gap: 12px;
             font-size: 14px;
-            color: #888;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
         }
 
         /* Button Styles */
@@ -103,11 +153,20 @@
 
         /* Card Styles */
         .card {
-            background: #1a1a1a;
-            border-radius: 20px;
-            padding: 20px;
+            background: var(--card-bg);
+            border-radius: var(--card-border-radius);
+            padding: var(--card-padding);
             margin-bottom: 15px;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            border: var(--card-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .card:hover {
+            background: var(--card-hover-bg);
+            transform: translateY(-2px);
         }
 
         .card:active {
@@ -158,6 +217,7 @@
 
         .stat-item {
             color: #ffd600;
+            text-align: center;
         }
 
         /* Day Navigation */
@@ -309,6 +369,67 @@
         /* Content Area */
         .content {
             padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+            gap: 16px;
+            padding: 16px;
+        }
+
+        .bento-item {
+            background: var(--card-bg);
+            border-radius: var(--card-border-radius);
+            padding: var(--card-padding);
+            border: var(--card-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .bento-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .bento-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        .bento-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-item.medium {
+            grid-column: span 2;
+            grid-row: span 1;
+            padding: 20px 10px;
         }
 
         .section-title {
@@ -325,10 +446,32 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
             z-index: 2000;
             align-items: center;
             justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--card-border-radius);
+            border: var(--card-border);
+            padding: 24px;
+            width: 90%;
+            max-width: 480px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalSlideUp 0.3s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
         .modal.active {
@@ -519,10 +662,73 @@
 
         /* History */
         .history-item {
-            background: #1a1a1a;
+            position: relative;
+            background: var(--card-bg);
             border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: var(--card-border);
+        }
+
+        .history-date {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-progress {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .history-progress::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent-color);
+            border-radius: 1px;
+        }
+
+        .history-exercise {
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .history-exercise:last-child {
+            border-bottom: none;
+        }
+
+        .exercise-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .exercise-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .exercise-details {
+            color: var(--text-secondary);
+            font-size: 14px;
         }
 
         .history-date {
@@ -646,17 +852,41 @@
     <div class="app-container">
         <!-- Home Page -->
         <div id="home-page" class="page active">
-            <div class="header">
-                <div class="greeting">Доброе утро, Алексей!</div>
-                <div class="stats-mini">
-                    <span>Клиентов сегодня: 3</span>
-                    <span>Следующая: 15:00 — Иван</span>
+            <div class="bento-grid">
+                <!-- Greeting Card -->
+                <div class="bento-item large">
+                    <div class="greeting">Hey, Muhammad! 👋</div>
+                    <div class="stats-mini">
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Clients today</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">190</div>
+                            <div class="stat-label">Total workouts</div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="content">
-                <div class="section-title">Сегодняшние тренировки</div>
-                <div id="today-workouts"></div>
+
+                <!-- Next Session Card -->
+                <div class="bento-item">
+                    <div class="stat-label">Next Session</div>
+                    <div class="stat-value">3:00 PM</div>
+                    <div class="client-name">John</div>
+                </div>
+
+                <!-- Progress Card -->
+                <div class="bento-item">
+                    <div class="stat-label">Weekly Progress</div>
+                    <div class="stat-value">+12%</div>
+                    <div class="stat-label">vs last week</div>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="bento-item medium">
+                    <div class="section-title">Today's Schedule</div>
+                    <div id="today-workouts" class="schedule-grid"></div>
+                </div>
             </div>
         </div>
 
@@ -664,9 +894,9 @@
         <div id="clients-page" class="page">
             <div class="header">
                 <div class="header-top">
-                    <div class="header-title">Мои клиенты</div>
+                    <div class="header-title">My Clients</div>
                     <button class="btn btn-primary" onclick="openAddClientModal()">
-                        <i class="fas fa-plus"></i> Добавить
+                        <i class="fas fa-plus"></i> Add
                     </button>
                 </div>
             </div>
@@ -693,10 +923,10 @@
             <div class="day-nav" id="day-nav"></div>
             
             <div class="content">
-                <div class="section-title">Упражнения</div>
+                <div class="section-title">Exercises</div>
                 <div id="exercises-list"></div>
                 <button class="btn-primary" style="width: 100%; margin-top: 20px;" onclick="openAddExerciseModal()">
-                    <i class="fas fa-plus"></i> Добавить упражнение
+                    <i class="fas fa-plus"></i> Add Exercise
                 </button>
             </div>
         </div>
@@ -717,13 +947,13 @@
             
             <div class="content">
                 <div class="weekdays">
-                    <div class="weekday">Пн</div>
-                    <div class="weekday">Вт</div>
-                    <div class="weekday">Ср</div>
-                    <div class="weekday">Чт</div>
-                    <div class="weekday">Пт</div>
-                    <div class="weekday">Сб</div>
-                    <div class="weekday">Вс</div>
+                    <div class="weekday">MON</div>
+                    <div class="weekday">TUE</div>
+                    <div class="weekday">WED</div>
+                    <div class="weekday">THU</div>
+                    <div class="weekday">FRI</div>
+                    <div class="weekday">SAT</div>
+                    <div class="weekday">SUN</div>
                 </div>
                 <div class="calendar-grid" id="calendar-grid"></div>
             </div>
@@ -736,23 +966,23 @@
         <!-- Profile Page -->
         <div id="profile-page" class="page">
             <div class="profile-header">
-                <div class="profile-avatar">АС</div>
-                <div class="profile-name">Алексей Сидоров</div>
-                <div class="profile-bio">Персональный тренер<br>Силовые, функционал<br>7 лет опыта</div>
+                <div class="profile-avatar">M</div>
+                <div class="profile-name">Muhammad</div>
+                <div class="profile-bio">Personal Trainer<br>Strength & Functional<br>7 years experience</div>
             </div>
 
             <div class="profile-stats">
                 <div class="profile-stat">
                     <div class="profile-stat-number">12</div>
-                    <div class="profile-stat-label">Клиентов</div>
+                    <div class="profile-stat-label">Clients</div>
                 </div>
                 <div class="profile-stat">
                     <div class="profile-stat-number">28</div>
-                    <div class="profile-stat-label">Тренировок/нед</div>
+                    <div class="profile-stat-label">Workouts/week</div>
                 </div>
                 <div class="profile-stat">
                     <div class="profile-stat-number">+12%</div>
-                    <div class="profile-stat-label">Прогресс</div>
+                    <div class="profile-stat-label">Progress</div>
                 </div>
             </div>
 
@@ -762,10 +992,10 @@
                 </div>
                 <div class="share-buttons">
                     <button class="btn-primary">
-                        <i class="fas fa-share"></i> Поделиться
+                        <i class="fas fa-share"></i> Share
                     </button>
                     <button class="btn-primary">
-                        <i class="fas fa-link"></i> Ссылка
+                        <i class="fas fa-link"></i> Link
                     </button>
                 </div>
             </div>
@@ -794,52 +1024,58 @@
         <!-- Add Client Modal -->
         <div id="add-client-modal" class="modal">
             <div class="modal-content">
-                <div class="modal-header">Добавить клиента</div>
+                                <div class="modal-header">Add New Client</div>
                 <div class="form-group">
-                    <label class="form-label">Имя клиента</label>
-                    <input type="text" class="form-input" id="client-name" placeholder="Иван Петров">
+                    <label class="form-label">Client Name</label>
+                    <input type="text" class="form-input" id="client-name" placeholder="Enter name">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Телефон</label>
-                    <input type="tel" class="form-input" id="client-phone" placeholder="+7 900 123-45-67">
+                    <label class="form-label">Additional Info</label>
+                    <input type="text" class="form-input" id="client-note" placeholder="Phone / notes">
                 </div>
                 <div class="modal-actions">
-                    <button class="btn-cancel" onclick="closeModal('add-client-modal')">Отмена</button>
-                    <button class="btn-primary" onclick="addClient()">Создать</button>
-                </div>
+                    <button class="btn-cancel" onclick="closeModal('add-client-modal')">Cancel</button>
+                    <button class="btn-primary" onclick="addClient()">Create</button>
             </div>
         </div>
 
         <!-- Add Exercise Modal -->
         <div id="add-exercise-modal" class="modal">
             <div class="modal-content">
-                <div class="modal-header">Добавить упражнение</div>
+                <div class="modal-header">Add Exercise</div>
                 <div class="form-group">
-                    <label class="form-label">Упражнение</label>
+                    <label class="form-label">Exercise</label>
                     <select class="form-input" id="exercise-name">
-                        <option>Bench Press</option>
-                        <option>Squats</option>
-                        <option>Deadlift</option>
-                        <option>Pull-ups</option>
-                        <option>Shoulder Press</option>
-                        <option>Rows</option>
+                        <option value="bench-press" data-icon="🏋️">🏋️ Bench Press</option>
+                        <option value="squats" data-icon="🦵">🦵 Squats</option>
+                        <option value="deadlift" data-icon="🏋">🏋 Deadlift</option>
+                        <option value="pull-ups" data-icon="💪">💪 Pull-ups</option>
+                        <option value="shoulder-press" data-icon="🏋️">🏋️ Shoulder Press</option>
+                        <option value="rows" data-icon="💪">💪 Rows</option>
+                        <option value="lat-pulldown" data-icon="💪">💪 Lat Pulldown</option>
+                        <option value="leg-press" data-icon="🦵">🦵 Leg Press</option>
+                        <option value="chest-press" data-icon="🏋️">🏋️ Chest Press</option>
+                        <option value="bicep-curls" data-icon="💪">💪 Bicep Curls</option>
+                        <option value="tricep-extension" data-icon="💪">💪 Tricep Extension</option>
+                        <option value="crunches" data-icon="🏋">🏋 Crunches</option>
+                        <option value="plank" data-icon="🏋">🏋 Plank</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Вес (кг)</label>
+                    <label class="form-label">Weight (kg)</label>
                     <input type="number" class="form-input" id="exercise-weight" value="60">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Повторения</label>
+                    <label class="form-label">Repetitions</label>
                     <input type="number" class="form-input" id="exercise-reps" value="10">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Подходов</label>
+                    <label class="form-label">Sets</label>
                     <input type="number" class="form-input" id="exercise-sets" value="3">
                 </div>
                 <div class="modal-actions">
-                    <button class="btn-cancel" onclick="closeModal('add-exercise-modal')">Отмена</button>
-                    <button class="btn-primary" onclick="addExercise()">Сохранить</button>
+                    <button class="btn-cancel" onclick="closeModal('add-exercise-modal')">Cancel</button>
+                    <button class="btn-primary" onclick="addExercise()">Save</button>
                 </div>
             </div>
         </div>
@@ -847,10 +1083,10 @@
         <!-- History Modal -->
         <div id="history-modal" class="modal">
             <div class="modal-content">
-                <div class="modal-header">История тренировок</div>
+                <div class="modal-header">Workout History</div>
                 <div id="history-list"></div>
                 <div class="modal-actions">
-                    <button class="btn-primary" style="width: 100%;" onclick="closeModal('history-modal')">Закрыть</button>
+                    <button class="btn-primary" style="width: 100%;" onclick="closeModal('history-modal')">Close</button>
                 </div>
             </div>
         </div>
@@ -861,7 +1097,7 @@
                 <div class="modal-header" id="day-details-title"></div>
                 <div id="day-details-list"></div>
                 <div class="modal-actions">
-                    <button class="btn-primary" style="width: 100%;" onclick="closeModal('day-details-modal')">Закрыть</button>
+                    <button class="btn-primary" style="width: 100%;" onclick="closeModal('day-details-modal')">Close</button>
                 </div>
             </div>
         </div>
@@ -869,22 +1105,22 @@
         <!-- Add Workout Modal -->
         <div id="add-workout-modal" class="modal">
             <div class="modal-content">
-                <div class="modal-header">Добавить тренировку</div>
+                <div class="modal-header">Add Workout</div>
                 <div class="form-group">
-                    <label class="form-label">Клиент</label>
+                    <label class="form-label">Client</label>
                     <select class="form-input" id="workout-client"></select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Дата</label>
+                    <label class="form-label">Date</label>
                     <input type="date" class="form-input" id="workout-date">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Время</label>
+                    <label class="form-label">Time</label>
                     <input type="time" class="form-input" id="workout-time" value="15:00">
                 </div>
                 <div class="modal-actions">
-                    <button class="btn-cancel" onclick="closeModal('add-workout-modal')">Отмена</button>
-                    <button class="btn-primary" onclick="addWorkout()">Сохранить</button>
+                    <button class="btn-cancel" onclick="closeModal('add-workout-modal')">Cancel</button>
+                    <button class="btn-primary" onclick="addWorkout()">Save</button>
                 </div>
             </div>
         </div>
@@ -896,11 +1132,11 @@
             clients: [
                 {
                     id: 1,
-                    name: 'Иван Петров',
-                    initials: 'ИП',
-                    phone: '+7 900 123-45-67',
-                    lastWorkout: '3 дня назад',
-                    nextWorkout: 'Пт, 18:00',
+                    name: 'Sandro Peterson',
+                    initials: 'JP',
+                    phone: '+1 234-567-8900',
+                    lastWorkout: '3 days ago',
+                    nextWorkout: 'Fri, 6:00 PM',
                     avgWeight: 48,
                     progress: '+6%',
                     workouts: {
@@ -921,17 +1157,43 @@
                         'SUN': []
                     },
                     history: [
-                        { date: '2025-10-03', exercises: ['Bench Press: 3x8', 'Squats: 3x10'] },
-                        { date: '2025-10-01', exercises: ['Deadlift: 3x5', 'Pull-ups: 3x10'] }
+                        { 
+                            date: '2025-10-03', 
+                            exercises: [
+                                { name: 'Bench Press', icon: '🏋️', sets: '3x8 (70kg)', progress: '+5kg' },
+                                { name: 'Squats', icon: '🦵', sets: '3x10 (100kg)', progress: '+7.5kg' }
+                            ]
+                        },
+                        { 
+                            date: '2025-10-01', 
+                            exercises: [
+                                { name: 'Deadlift', icon: '🏋', sets: '3x5 (120kg)', progress: '+10kg' },
+                                { name: 'Pull-ups', icon: '💪', sets: '3x10 (BW)', progress: '+2 reps' }
+                            ]
+                        },
+                        { 
+                            date: '2025-09-29', 
+                            exercises: [
+                                { name: 'Shoulder Press', icon: '🏋️', sets: '4x8 (50kg)', progress: '+2.5kg' },
+                                { name: 'Rows', icon: '💪', sets: '3x12 (60kg)', progress: '+5kg' }
+                            ]
+                        },
+                        { 
+                            date: '2025-09-27', 
+                            exercises: [
+                                { name: 'Leg Press', icon: '🦵', sets: '4x12 (180kg)', progress: '+20kg' },
+                                { name: 'Crunches', icon: '🏋', sets: '3x15', progress: '+5 reps' }
+                            ]
+                        }
                     ]
                 },
                 {
                     id: 2,
-                    name: 'Олег Смирнов',
-                    initials: 'ОС',
+                    name: 'Mike Smith',
+                    initials: 'MS',
                     phone: '+7 900 234-56-78',
-                    lastWorkout: '1 день назад',
-                    nextWorkout: 'Сб, 10:00',
+                    lastWorkout: '1 day ago',
+                    nextWorkout: 'SAT, 10:00',
                     avgWeight: 52,
                     progress: '+8%',
                     workouts: {
@@ -949,12 +1211,12 @@
                 },
                 {
                     id: 3,
-                    name: 'Света Ковалева',
+                    name: 'John Kob',
                     initials: 'СК',
-                    phone: '+7 900 345-67-89',
-                    lastWorkout: 'сегодня',
-                    nextWorkout: 'Вс, 16:00',
-                    avgWeight: 35,
+                    phone: '+1 900 345-67-89',
+                    lastWorkout: 'today',
+                    nextWorkout: 'SUN, 4:00',
+                    avgWeight: 65,
                     progress: '+10%',
                     workouts: {
                         'MON': [{ name: 'Shoulder Press', icon: '💪', sets: [{weight: 25, reps: 10}] }],
@@ -977,8 +1239,8 @@
         };
 
         const days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-        const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-        const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+        const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
         // Navigation
         function showPage(pageName) {
@@ -1019,15 +1281,15 @@
                                 <div class="workout-stats">
                                     <div class="workout-stat">
                                         <i class="fas fa-redo"></i>
-                                        ${totalSets} подходов
+                                        ${totalSets} sets
                                     </div>
                                     <div class="workout-stat">
                                         <i class="fas fa-dumbbell"></i>
-                                        ${totalVolume.toLocaleString()} кг
+                                        ${totalVolume.toLocaleString()} lb
                                     </div>
                                 </div>
                             </div>
-                            <span class="status-badge status-scheduled">Запланировано</span>
+                            <span class="status-badge status-scheduled">Scheduled</span>
                         </div>
                     `);
                     container.append(card);
@@ -1046,10 +1308,10 @@
                         <div class="avatar">${client.initials}</div>
                         <div class="client-info">
                             <div class="client-name">${client.name}</div>
-                            <div class="client-meta">Последняя: ${client.lastWorkout}</div>
-                            <div class="client-meta">Следующая: ${client.nextWorkout}</div>
+                            <div class="client-meta">Last: ${client.lastWorkout}</div>
+                            <div class="client-meta">Next: ${client.nextWorkout}</div>
                             <div class="client-stats">
-                                <span class="stat-item">⚖️ ${client.avgWeight} кг</span>
+                                <span class="stat-item">⚖️ ${client.avgWeight} lb</span>
                                 <span class="stat-item">📈 ${client.progress}</span>
                             </div>
                         </div>
@@ -1105,7 +1367,7 @@
             const exercises = appState.currentClient.workouts[appState.currentDay];
             
             if (exercises.length === 0) {
-                container.append('<p style="text-align: center; color: #666; padding: 40px 0;">Нет упражнений на этот день</p>');
+                container.append('<p style="text-align: center; color: #666; padding: 40px 0;">No exercises for this day</p>');
                 return;
             }
 
@@ -1116,7 +1378,7 @@
                             <div class="exercise-icon">${exercise.icon}</div>
                             <div class="exercise-info">
                                 <div class="exercise-name">${exercise.name}</div>
-                                <div class="exercise-meta">${exercise.sets.length} подходов</div>
+                                <div class="exercise-meta">${exercise.sets.length} sets</div>
                             </div>
                             <i class="fas fa-chevron-down" style="color: #666;"></i>
                         </div>
@@ -1124,11 +1386,11 @@
                             ${exercise.sets.map((set, setIndex) => `
                                 <div class="set-item">
                                     <span class="set-label">Set ${setIndex + 1}</span>
-                                    <span>${set.weight > 0 ? set.weight + ' кг' : ''} × ${set.reps} повт.</span>
+                                    <span>${set.weight > 0 ? set.weight + ' kg' : ''} × ${set.reps} reps</span>
                                 </div>
                             `).join('')}
                             <button class="btn-primary" style="width: 100%; margin-top: 12px;" onclick="addSet(${exIndex})">
-                                <i class="fas fa-plus"></i> Добавить подход
+                                <i class="fas fa-plus"></i> Add Set
                             </button>
                         </div>
                     </div>
@@ -1145,7 +1407,7 @@
 
         // Add Set
         function addSet(exerciseIndex) {
-            const weight = prompt('Вес (кг):');
+            const weight = prompt('Вес (lb):');
             const reps = prompt('Повторения:');
             
             if (weight !== null && reps !== null) {
@@ -1247,29 +1509,59 @@
             const time = $('#workout-time').val();
             
             // In real app, this would update the schedule
-            alert(`Тренировка добавлена для клиента на ${date} в ${time}`);
+            alert(`Workout added for client on ${date} at ${time}`);
             closeModal('add-workout-modal');
         }
 
         // Render History
+        function getDaysAgo(dateStr) {
+            const date = new Date(dateStr);
+            const today = new Date();
+            const diffTime = Math.abs(today - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            return `${diffDays} days ago`;
+        }
+
         function renderHistory() {
             const container = $('#history-list');
             container.empty();
 
             if (appState.currentClient.history.length === 0) {
-                container.append('<p style="text-align: center; color: #666;">Нет истории тренировок</p>');
+                container.append('<p style="text-align: center; color: var(--text-secondary);">No workout history</p>');
                 return;
             }
 
             appState.currentClient.history.forEach((item, index) => {
+                const formattedDate = new Date(item.date).toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+
                 const historyItem = $(`
                     <div class="history-item">
                         <div class="history-date">
-                            <span>${item.date}</span>
-                            <i class="fas fa-chevron-down"></i>
+                            ${formattedDate}
+                            <span class="stat-label">${getDaysAgo(item.date)}</span>
                         </div>
-                        <div class="history-exercises">
-                            ${item.exercises.map(ex => `<div class="history-exercise">${ex}</div>`).join('')}
+                        <div class="history-progress">
+                            ${item.exercises.map(ex => `
+                                <div class="history-exercise">
+                                    <div class="exercise-info">
+                                        <div class="exercise-icon">${ex.icon}</div>
+                                        <div>
+                                            <div>${ex.name}</div>
+                                            <div class="exercise-details">${ex.sets}</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-value" style="font-size: 14px; color: var(--accent-color);">
+                                        ${ex.progress}
+                                    </div>
+                                </div>
+                            `).join('')}
                         </div>
                     </div>
                 `);
